@@ -31,8 +31,13 @@ import math
 # Default input G-code path (overridden by command-line arg 1)
 INPUT_GCODE = "print.gcode"
 
+# Default output directory — relative to this script's location in the repo.
+# Assumes the script lives alongside the "gcode_interpreted files" folder.
+OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gcode_interpreted files")
+
 # Default output CSV path (overridden by command-line arg 2)
-OUTPUT_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output.csv")
+# Output filename matches the input gcode filename with a .csv extension
+OUTPUT_CSV = None  # resolved at runtime from input filename
 
 # Tool orientation quaternion (tool pointing straight down)
 QX = 0.70711
@@ -250,7 +255,11 @@ def write_csv(waypoints, out_path):
 
 def main():
     in_path  = sys.argv[1] if len(sys.argv) > 1 else INPUT_GCODE
-    out_path = sys.argv[2] if len(sys.argv) > 2 else OUTPUT_CSV
+    if len(sys.argv) > 2:
+        out_path = sys.argv[2]
+    else:
+        gcode_name = os.path.splitext(os.path.basename(in_path))[0]
+        out_path = os.path.join(OUTPUT_DIR, gcode_name + ".csv")
 
     if not os.path.exists(in_path):
         print(f"ERROR: G-code file not found: {in_path}")
