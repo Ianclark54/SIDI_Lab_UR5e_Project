@@ -1,0 +1,17 @@
+PULL FROM GITHUB
+cd ~/SIDI\ ur5e\ Project
+git pull origin main          # get latest from main
+git checkout -b dev           # create a branch called "dev" (first time only)
+# or if the branch already exists:
+git checkout dev
+git pull origin dev
+
+PUSH CURRENT WORK TO GITHUB
+cd ~/SIDI\ ur5e\ Project
+git add .                     # stage all new and modified files
+git commit -m "describe what you changed"
+git push origin dev
+
+CREATE NEW BRANCH
+git checkout -b dev
+git push -u origin dev
